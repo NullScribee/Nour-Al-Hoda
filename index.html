@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="gold">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="نور الهدى - موقع إسلامي شامل: أوقات الصلاة، المصحف، الأحاديث، الأذكار، أسماء الله الحسنى، التقويم الهجري، وكل ما يحتاجه المسلم">
+  <meta name="keywords" content="نور الهدى, إسلام, صلاة, قرآن, حديث, أذكار, تسبيح, أسماء الله, هجري, قبله, صحابة, معلومات إسلامية">
+  <meta name="author" content="محمد طه">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="نور الهدى | موقع إسلامي شامل">
+  <meta property="og:description" content="موقع إسلامي متكامل مع أوقات الصلاة، المصحف، الأحاديث، الأذكار، أسماء الله الحسنى، والمزيد">
+  <meta property="og:type" content="website">
+  <title>نور الهدى | موقع إسلامي شامل</title>
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
+  <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="mask-icon" href="icons/favicon.svg" color="#d4af37">
+  <link rel="preload" href="icons/logo-mark.svg" as="image">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Amiri:wght@400;700&family=Amiri+Quran&family=Reem+Kufi:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Splash Screen بهوية الموقع -->
+  <div id="splashScreen" class="splash-screen" aria-hidden="true">
+    <div class="splash-bg"></div>
+    <div class="splash-pattern"></div>
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <div class="splash-logo-glow"></div>
+        <img src="icons/logo.svg" alt="نور الهدى" class="splash-logo" width="180" height="180">
+      </div>
+      <h1 class="splash-title">نور الهدى</h1>
+      <p class="splash-subtitle">في نور القرآن حياة</p>
+      <div class="splash-loader">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline indicator -->
+  <div id="offlineIndicator" class="offline-indicator" style="display:none;">
+    <i class="fas fa-wifi"></i> أنت الآن غير متصل بالإنترنت - بعض الميزات قد لا تعمل
+  </div>
+
+  <!-- Top Navbar -->
+  <nav class="navbar" role="navigation" aria-label="التنقل الرئيسي">
+    <div class="container nav-container">
+      <a href="#home" class="nav-brand" id="navBrand" aria-label="نور الهدى - الصفحة الرئيسية">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="icons/logo-mark.svg" alt="" width="44" height="44">
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">نور الهدى</span>
+          <span class="brand-subtitle" id="hijriDateNav">في نور القرآن حياة</span>
+        </div>
+      </a>
+
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="globalSearch" placeholder="ابحث في كل الأقسام..." aria-label="بحث عام">
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" data-page="home" class="active"><i class="fas fa-home"></i> الرئيسية</a>
+        <a href="#prayer" data-page="prayer"><i class="fas fa-clock"></i> الصلاة</a>
+        <a href="#quran" data-page="quran"><i class="fas fa-quran"></i> المصحف</a>
+        <a href="#hadith" data-page="hadith"><i class="fas fa-quote-right"></i> الحديث</a>
+        <a href="#adhkar" data-page="adhkar"><i class="fas fa-pray"></i> الأذكار</a>
+        <a href="#duas" data-page="duas"><i class="fas fa-hands-praying"></i> الأدعية</a>
+        <a href="#asma" data-page="asma"><i class="fas fa-star-and-crescent"></i> أسماء الله</a>
+        <a href="#tasbih" data-page="tasbih"><i class="fas fa-praying-hands"></i> التسبيح</a>
+        <a href="#calendar" data-page="calendar"><i class="fas fa-calendar-alt"></i> التقويم</a>
+        <a href="#history" data-page="history"><i class="fas fa-landmark"></i> التاريخ</a>
+        <a href="#pillars" data-page="pillars"><i class="fas fa-gopuram"></i> أركان الإسلام</a>
+        <a href="#companions" data-page="companions"><i class="fas fa-users"></i> الصحابة</a>
+        <a href="#ghazawat" data-page="ghazawat"><i class="fas fa-shield-halved"></i> الغزوات</a>
+        <a href="#knowledge" data-page="knowledge"><i class="fas fa-book-open"></i> المعلومات</a>        <a href="#ruqyah" data-page="ruqyah"><i class="fas fa-shield-heart"></i> الرقية</a>        <a href="#seerah" data-page="seerah"><i class="fas fa-kaaba"></i> السيرة</a>
+        <a href="#radio" data-page="radio"><i class="fas fa-broadcast-tower"></i> إذاعة</a>        <a href="#newmuslim" data-page="newmuslim"><i class="fas fa-hand-peace"></i> للجدد</a>
+      </div>
+
+      <div class="nav-controls">
+        <button class="icon-btn" id="searchToggleBtn" title="بحث" aria-label="بحث">
+          <i class="fas fa-search"></i>
+        </button>
+        <button class="icon-btn" id="favoritesBtn" title="المفضلة" aria-label="المفضلة">
+          <i class="fas fa-heart"></i>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="تبديل الوضع" aria-label="تبديل الوضع">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="الإعدادات" aria-label="الإعدادات">
+          <i class="fas fa-cog"></i>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggleBtn" title="القائمة" aria-label="فتح القائمة">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Settings Panel -->
+  <aside class="settings-panel" id="settingsPanel" role="dialog" aria-label="الإعدادات">
+    <div class="settings-header">
+      <h3><i class="fas fa-cog"></i> الإعدادات</h3>
+      <button class="icon-btn" id="closeSettingsBtn" aria-label="إغلاق">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="settings-group">
+      <h4>الوضع</h4>
+      <div class="mode-options">
+        <button class="mode-btn" data-mode="light">☀️ نهار</button>
+        <button class="mode-btn" data-mode="dark">🌙 ليل</button>
+        <button class="mode-btn" data-mode="system">⚙️ تلقائي</button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <h4>اللون المفضل</h4>
+      <div class="theme-options">
+        <div class="theme-dot gold active" data-theme="gold" title="ذهبي"></div>
+        <div class="theme-dot emerald" data-theme="emerald" title="زمردي"></div>
+        <div class="theme-dot sapphire" data-theme="sapphire" title="أزرق ياقوتي"></div>
+        <div class="theme-dot amethyst" data-theme="amethyst" title="أرجواني"></div>
+        <div class="theme-dot rose" data-theme="rose" title="وردي"></div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <h4>حجم الخط</h4>
+      <div class="font-size-control">
+        <small>ص</small>
+        <input type="range" id="fontSizeRange" min="14" max="24" value="16" step="1" aria-label="حجم الخط">
+        <big>ك</big>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <h4>الإشعارات</h4>
+      <button class="mode-btn" id="notifyBtn" style="width:100%;">
+        <i class="fas fa-bell"></i> تفعيل تنبيهات الصلاة
+      </button>
+      <p class="settings-hint">سيصلك تنبيه عند دخول وقت كل صلاة.</p>
+    </div>
+
+    <div class="settings-group">
+      <h4>نوع الخط</h4>
+      <div class="font-family-control">
+        <select id="fontFamilySelect" style="width:100%; padding:12px; border-radius:30px; border:1px solid var(--border); background:var(--bg-secondary); color:var(--text-primary); font-family:inherit;">
+          <option value="'Cairo', sans-serif">Cairo (افتراضي)</option>
+          <option value="'Amiri', serif">Amiri (قرآني)</option>
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="Tahoma, sans-serif">Tahoma</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <h4>تثبيت التطبيق</h4>
+      <button class="mode-btn" id="installPwaBtn" style="width:100%;" disabled>
+        <i class="fas fa-download"></i> تثبيت نور الهدى
+      </button>
+      <p class="settings-hint">إذا كان المتصفح يدعم التثبيت، سيظهر هذا الزر متاحاً.</p>
+    </div>
+
+    <div class="settings-group" style="border-bottom:none;">
+      <h4>البيانات</h4>
+      <button class="mode-btn" id="exportDataBtn" style="width:100%; margin-bottom:8px;">
+        <i class="fas fa-download"></i> تصدير البيانات
+      </button>
+      <button class="mode-btn" id="resetDataBtn" style="width:100%; background:var(--danger); color:#fff;">
+        <i class="fas fa-trash"></i> إعادة تعيين كل البيانات
+      </button>
+      <p class="settings-hint">تحذير: إعادة التعيين تلغي سجل الصلاة والورد والمفضلة.</p>
+    </div>
+  </aside>
+
+  <!-- Favorites Panel -->
+  <aside class="favorites-panel" id="favoritesPanel" role="dialog" aria-label="المفضلة">
+    <div class="settings-header">
+      <h3><i class="fas fa-heart"></i> المفضلة</h3>
+      <button class="icon-btn" id="closeFavoritesBtn" aria-label="إغلاق">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div id="favoritesContent" class="favorites-content">
+      <p class="empty-state">لا توجد عناصر في المفضلة بعد</p>
+    </div>
+  </aside>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" style="display:none;">
+    <div class="search-overlay-content">
+      <div class="search-overlay-header">
+        <input type="text" id="globalSearchOverlay" placeholder="ابحث في القرآن، الأحاديث، الأذكار، الأدعية، الصحابة..." autofocus>
+        <button class="icon-btn" id="closeSearchOverlay" aria-label="إغلاق البحث">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Overlay Backdrop -->
+  <div id="overlay" class="overlay-backdrop" style="display:none;"></div>
+
+  <!-- Hero Section -->
+  <header class="hero" id="homeHero">
+    <div class="hero-pattern"></div>
+    <div class="container hero-content">
+      <div class="hero-brand-wrap">
+        <img src="icons/logo-mark.svg" alt="شعار نور الهدى" class="hero-logo-mark" width="80" height="80">
+        <div class="hero-main">
+          <span class="hero-eyebrow">موقع إسلامي شامل</span>
+          <h1>نور الهدى</h1>
+          <p class="hero-subtitle">في نور القرآن حياة — ذكر الله، صلاتك، وخير الكلام كلام الله</p>
+          <div class="brand-pills" aria-label="مميزات الهوية والتجربة">
+            <span><i class="fas fa-sparkles"></i> هوية ذهبية عصرية</span>
+            <span><i class="fas fa-mobile-screen"></i> تجربة PWA محسّنة</span>
+            <span><i class="fas fa-circle-half-stroke"></i> أسود × ذهبي</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-info">
+        <div class="hero-card">
+          <i class="fas fa-calendar"></i>
+          <div>
+            <span class="hero-label">التاريخ الميلادي</span>
+            <span class="hero-value" id="gregorianDate">...</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <i class="fas fa-moon"></i>
+          <div>
+            <span class="hero-label">التاريخ الهجري</span>
+            <span class="hero-value" id="hijriDate">...</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <i class="fas fa-clock"></i>
+          <div>
+            <span class="hero-label">الوقت الآن</span>
+            <span class="hero-value" id="currentTime">...</span>
+          </div>
+        </div>
+        <div class="hero-card" id="nextPrayerHero" role="link" tabindex="0">
+          <i class="fas fa-bell"></i>
+          <div>
+            <span class="hero-label">الصلاة القادمة</span>
+            <span class="hero-value" id="nextPrayerHeroText">...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer">
+    <!-- Home / Dashboard -->
+    <section id="home" class="page active">
+      <div class="dashboard-header">
+        <h2 class="section-title">لوحة التحكم</h2>
+        <p class="dashboard-welcome">مرحباً بك في <strong>نور الهدى</strong>، موقعك الإسلامي الشامل</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statPrayerStreak">0</span>
+            <span class="stat-label">أيام متصلة بالصلاة</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-praying-hands"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statTasbih">0</span>
+            <span class="stat-label">عدد التسبيحات</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statQuran">0</span>
+            <span class="stat-label">صفحات القرآن اليوم</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-heart"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statFavorites">0</span>
+            <span class="stat-label">عناصر المفضلة</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg, #ff6b35, #f7931e);color:#fff;"><i class="fas fa-fire"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statAdhkarStreak">0</span>
+            <span class="stat-label">أيام متتالية بالأذكار</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg, #2e8b57, #0d6e5e);color:#fff;"><i class="fas fa-pray"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statAdhkarToday">0%</span>
+            <span class="stat-label">تقدم أذكار اليوم</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-sections">
+        <h3 class="home-section-title"><i class="fas fa-th-large"></i> الأقسام</h3>
+        <div class="home-grid" id="homeGrid"></div>
+      </div>
+
+      <div class="home-widgets">
+        <!-- بطاقة الذكر المقترح حسب الوقت -->
+        <div id="recommendedAdhkarCard" class="recommended-adhkar-card" style="display:none;">
+          <div class="recommended-adhkar-icon" id="recommendedAdhkarIcon">☀️</div>
+          <div class="recommended-adhkar-content">
+            <div class="recommended-adhkar-label">
+              <i class="fas fa-bell"></i> مُقترح الآن
+            </div>
+            <h3 class="recommended-adhkar-title" id="recommendedAdhkarTitle">أذكار الصباح</h3>
+            <div class="recommended-adhkar-time" id="recommendedAdhkarTime">من طلوع الفجر إلى شروق الشمس</div>
+          </div>
+          <div class="recommended-adhkar-arrow">
+            <i class="fas fa-arrow-left"></i>
+          </div>
+        </div>
+
+        <div class="widget card">
+          <h3><i class="fas fa-quote-right"></i> حديث اليوم</h3>
+          <div class="hadith-box widget-hadith" id="homeHadithBox">
+            <div id="homeHadithText">جاري تحميل الحديث...</div>
+            <div class="hadith-source" id="homeHadithSource">-</div>
+          </div>
+          <div class="widget-actions">
+            <button class="btn btn-sm btn-secondary" id="copyHomeHadithBtn"><i class="fas fa-copy"></i> نسخ</button>
+            <button class="btn btn-sm" id="refreshHomeHadithBtn"><i class="fas fa-sync-alt"></i> حديث آخر</button>
+          </div>
+        </div>
+
+        <div class="widget card">
+          <h3><i class="fas fa-pray"></i> ذكر اليوم</h3>
+          <div class="adhkar-widget" id="homeAdhkarText">
+            بسم الله الرحمن الرحيم
+          </div>
+          <p class="widget-hint">تجد المزيد في قسم الأذكار</p>
+        </div>
+
+        <div class="widget card">
+          <h3><i class="fas fa-star-and-crescent"></i> اسم من أسماء الله</h3>
+          <div class="asma-widget" id="homeAsmaWidget">
+            <span class="asma-name" id="homeAsmaName">...</span>
+            <span class="asma-meaning" id="homeAsmaMeaning">...</span>
+          </div>
+          <button class="btn btn-sm" id="exploreAsmaBtn" style="margin-top:12px;">اكتشف المزيد</button>
+        </div>
+
+        <div class="widget card">
+          <h3><i class="fas fa-quran"></i> آية عشوائية</h3>
+          <div class="ayah-widget" id="homeAyahWidget">
+            <p id="homeAyahText">...</p>
+            <span id="homeAyahSource">...</span>
+          </div>
+          <button class="btn btn-sm" id="refreshHomeAyahBtn" style="margin-top:12px;"><i class="fas fa-sync-alt"></i> آية أخرى</button>
+        </div>
+
+        <div class="widget card">
+          <h3><i class="fas fa-calendar-day"></i> المناسبة القادمة</h3>
+          <div class="countdown-widget" id="homeCountdownWidget">
+            <div class="countdown-name" id="countdownName">...</div>
+            <div class="countdown-time" id="countdownTime">...</div>
+          </div>
+        </div>
+
+        <div class="widget card">
+          <h3><i class="fas fa-trophy"></i> تحدي اليوم</h3>
+          <div class="challenge-widget" id="homeChallengeWidget">
+            <div class="challenge-item"><i class="fas fa-check-circle" id="challengePrayer"></i> الصلوات الخمس</div>
+            <div class="challenge-item"><i class="fas fa-check-circle" id="challengeQuran"></i> قراءة القرآن</div>
+            <div class="challenge-item"><i class="fas fa-check-circle" id="challengeAdhkar"></i> أذكار الصباح والمساء</div>
+            <div class="challenge-item"><i class="fas fa-check-circle" id="challengeTasbih"></i> 100 تسبيحة</div>
+          </div>
+          <button class="btn btn-sm" id="goChallengeBtn" style="margin-top:12px;">إكمال التحدي</button>
+        </div>
+      </div>
+
+      <div class="featured-section">
+        <h3><i class="fas fa-info-circle"></i> هل تعلم؟</h3>
+        <p id="homeFact" style="font-size:1.1rem; margin-top:12px;">...</p>
+      </div>
+    </section>
+
+    <!-- Prayer Times -->
+    <section id="prayer" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-clock"></i> أوقات الصلاة</h2>
+        <p class="page-description">تعرف على مواقيت الصلاة في مدينتك وتابع صلواتك اليومية</p>
+      </div>
+
+      <div class="prayer-card">
+        <div class="prayer-header">
+          <div>
+            <h3>مواقيت اليوم</h3>
+            <p class="prayer-city" id="prayerCityDisplay">جاري تحديد الموقع...</p>
+          </div>
+                    <div class="city-selector">
+            <select id="cityInput" style="padding:12px 20px;border-radius:40px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);font-family:inherit;min-width:180px;">
+              <option value="القاهرة" selected>القاهرة – مصر</option><option value="الإسكندرية" >الإسكندرية – مصر</option><option value="الجيزة" >الجيزة – مصر</option><option value="المنصورة" >المنصورة – مصر</option><option value="طنطا" >طنطا – مصر</option><option value="أسيوط" >أسيوط – مصر</option><option value="سوهاج" >سوهاج – مصر</option><option value="الأقصر" >الأقصر – مصر</option><option value="أسوان" >أسوان – مصر</option><option value="بورسعيد" >بورسعيد – مصر</option><option value="السويس" >السويس – مصر</option><option value="الإسماعيلية" >الإسماعيلية – مصر</option><option value="الزقازيق" >الزقازيق – مصر</option><option value="بنها" >بنها – مصر</option><option value="دمنهور" >دمنهور – مصر</option><option value="الفيوم" >الفيوم – مصر</option><option value="بني سويف" >بني سويف – مصر</option><option value="المنيا" >المنيا – مصر</option><option value="قنا" >قنا – مصر</option><option value="مرسى مطروح" >مرسى مطروح – مصر</option><option value="شرم الشيخ" >شرم الشيخ – مصر</option><option value="الغردقة" >الغردقة – مصر</option><option value="كفر الشيخ">كفر الشيخ – مصر</option><option value="دمياط">دمياط – مصر</option><option value="شبين الكوم">المنوفية – مصر</option><option value="الخارجة">الوادي الجديد – مصر</option><option value="العريش">شمال سيناء – مصر</option><option value="الطور">جنوب سيناء – مصر</option>
+            </select>
+            <button id="fetchPrayerBtn" class="btn"><i class="fas fa-map-marker-alt"></i> تحديث</button>
+            <button id="getLocationBtn" class="btn btn-secondary"><i class="fas fa-location-dot"></i> موقعي – مصر</button>
+            <button id="saveCityBtn" class="btn btn-secondary"><i class="fas fa-star"></i> حفظ</button>
+          </div>
+          <div id="favoriteCities" class="flex gap-2" style="margin-top:12px; flex-wrap:wrap;"></div>
+        </div>
+        <div id="prayerStatus" class="status-text"></div>
+        <div class="prayer-times-grid" id="prayerTimesGrid"></div>
+        <div class="next-prayer" id="nextPrayerText">جاري تحديد الصلاة القادمة...</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card prayer-info">
+          <h3><i class="fas fa-info-circle"></i> فضل الصلاة</h3>
+          <ul>
+            <li>الصلاة عمود الإسلام، وهي أول ما يحاسب عليه العبد يوم القيامة.</li>
+            <li>من حافظ عليها كانت له نوراً وبرهاناً ونجاة يوم القيامة.</li>
+            <li>صلاة الجماعة أفضل من صلاة الفرد بسبع وعشرين درجة.</li>
+            <li>الصلاة في وقتها تمنع الفحشاء والمنكر.</li>
+          </ul>
+        </div>
+        <div class="card prayer-info">
+          <h3><i class="fas fa-exclamation-circle"></i> أوقات النهي</h3>
+          <ul>
+            <li>بعد صلاة الفجر حتى شروق الشمس.</li>
+            <li>عند زوال الشمس (استواء الشمس) حتى تزول.</li>
+            <li>بعد صلاة العصر حتى غروب الشمس.</li>
+          </ul>
+        </div>
+      </div>
+
+      <section id="tracker" style="padding-top:20px;">
+        <h2 class="section-title"><i class="fas fa-calendar-check"></i> متابعة صلاتي اليومية</h2>
+        <div class="card" style="padding: 24px;">
+          <div class="tracker-controls">
+            <div class="flex gap-2">
+              <button id="prevDayBtn" class="btn btn-secondary btn-sm"><i class="fas fa-chevron-right"></i> السابق</button>
+              <button id="nextDayBtn" class="btn btn-secondary btn-sm">التالي <i class="fas fa-chevron-left"></i></button>
+            </div>
+            <h3 id="currentDateDisplay" style="margin: 0; color: var(--accent);"></h3>
+            <button id="resetTodayBtn" class="btn btn-danger btn-sm"><i class="fas fa-undo-alt"></i> إعادة</button>
+          </div>
+          <div class="tracker-grid" id="trackerPrayersGrid"></div>
+          <div class="tracker-progress">
+            <div class="progress-bar-container">
+              <div class="progress-bar" id="trackerProgressBar">0%</div>
+            </div>
+            <p id="trackerProgressText">0 من 5 صلوات</p>
+          </div>
+        </div>
+        <div class="mt-3">
+          <h3><i class="fas fa-history"></i> سجل الأيام السابقة</h3>
+          <div id="historyLog" class="grid-2" style="grid-template-columns: repeat(auto-fill, minmax(240px,1fr));"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Quran -->
+    <section id="quran" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-quran"></i> المصحف الشريف</h2>
+        <p class="page-description">اقرأ واستمع للقرآن الكريم بصوت العديد من القراء</p>
+      </div>
+
+      <div class="quran-tabs">
+        <button class="quran-tab active" data-quran="read"><i class="fas fa-book-open"></i> قراءة</button>
+        <button class="quran-tab" data-quran="listen"><i class="fas fa-headphones"></i> استماع</button>
+        <button class="quran-tab" data-quran="plan"><i class="fas fa-calendar-check"></i> الورد اليومي</button>
+        <button class="quran-tab" data-quran="bookmarks"><i class="fas fa-bookmark"></i> المحفوظات</button>
+      </div>
+
+      <div class="quran-panels">
+        <div class="quran-panel active" id="quranReadPanel">
+          <div class="quran-container">
+            <div class="quran-controls">
+              <div class="search-box">
+                <input type="text" id="surahSearch" placeholder="ابحث باسم السورة أو رقمها">
+                <button id="searchBtn" class="btn"><i class="fas fa-search"></i></button>
+                <button id="resetSearchBtn" class="btn btn-secondary"><i class="fas fa-times"></i></button>
+              </div>
+              <select id="suraSelect" class="sura-select"><option>جاري تحميل السور...</option></select>
+              <div class="reciter-select">
+                <label>القارئ:</label>
+                <select id="reciterSelect">
+                  <option value="ar.minshawi">محمد صديق المنشاوي</option>
+                  <option value="ar.alafasy">مشاري العفاسي</option>
+                  <option value="ar.husary">محمود خليل الحصري</option>
+                </select>
+              </div>
+              <div class="audio-speed-control">
+                <label>سرعة الصوت:</label>
+                <input type="range" id="audioSpeedRange" min="0.5" max="2" step="0.1" value="1">
+                <span id="audioSpeedValue">1.0x</span>
+              </div>
+            </div>
+            <div style="display:grid;gap:10px;margin-bottom:14px;">
+              <button id="playFullSurahBtn" class="full-surah-btn"><i class="fas fa-headphones"></i> استماع السورة كاملة</button>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" id="pauseAyahBtn" disabled><i class="fas fa-pause"></i> إيقاف مؤقت</button>
+                <button class="btn btn-secondary btn-sm" id="resumeAyahBtn" disabled><i class="fas fa-play"></i> متابعة</button>
+                <button class="btn btn-danger btn-sm" id="stopAyahBtn" disabled><i class="fas fa-stop"></i> إيقاف</button>
+                <span id="audioStatusText" style="align-self:center;font-weight:700;color:var(--accent);min-width:110px;text-align:center;">متوقف</span>
+              </div>
+            </div>
+            <div class="quran-extras-bar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:14px;padding:10px;background:var(--bg-secondary);border-radius:12px;">
+              <label style="font-weight:700;color:var(--text-secondary);font-size:.95rem;">
+                <i class="fas fa-book-open"></i> مصدر التفسير:
+              </label>
+              <select id="tafsirSourceSelect" class="tafsir-source-select">
+                <option value="muyassar">تفسير الميسر</option>
+                <option value="jalalayn">تفسير الجلالين</option>
+                <option value="ibnkathir">تفسير ابن كثير</option>
+                <option value="tabari">تفسير الطبري</option>
+              </select>
+            </div>
+            <!-- تفسير السورة -->
+            <div id="surahTafsirBox" class="card" style="display:none;margin-bottom:18px;background:var(--bg-secondary);">
+              <h3 style="margin-bottom:10px;"><i class="fas fa-book-open"></i> تفسير مختصر للسورة</h3>
+              <div id="surahTafsirText" style="line-height:1.9;color:var(--text-secondary);"></div>
+              <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-secondary" id="copyTafsirBtn"><i class="fas fa-copy"></i> نسخ التفسير</button>
+                <button class="btn btn-sm" id="closeTafsirBtn"><i class="fas fa-times"></i> إخفاء</button>
+              </div>
+            </div>
+            <div id="quranContent" class="verses-grid"><div class="quran-loading">اختر سورة لقراءة الآيات</div></div>
+          </div>
+        </div>
+
+        <div class="quran-panel" id="quranListenPanel">
+          <div class="card">
+            <h3><i class="fas fa-headphones"></i> استماع للسور</h3>
+            <div class="search-box">
+              <input type="text" id="listenSearch" placeholder="ابحث عن سورة للاستماع">
+              <button id="listenSearchBtn" class="btn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="listen-grid" id="listenGrid"></div>
+          </div>
+        </div>
+
+        <div class="quran-panel" id="quranPlanPanel">
+          <div class="daily-plan">
+            <h3><i class="fas fa-calendar-alt"></i> الورد اليومي من القرآن</h3>
+            <div class="plan-controls">
+              <div class="plan-control">
+                <label>نوع الورد</label>
+                <select id="planType">
+                  <option value="pages">عدد الصفحات</option>
+                  <option value="juz">عدد الأجزاء (1 جزء = 20 صفحة)</option>
+                </select>
+              </div>
+              <div class="plan-control">
+                <label>الهدف اليومي</label>
+                <input type="number" id="dailyTarget" value="10" min="1" step="1">
+              </div>
+              <div class="plan-control">
+                <button id="setPlanBtn" class="btn" style="width:100%;">تحديث الخطة</button>
+              </div>
+              <div class="plan-control">
+                <button id="quranNextDayBtn" class="btn btn-secondary" style="width:100%;"><i class="fas fa-forward"></i> اليوم التالي</button>
+              </div>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar" id="progressBar">0%</div>
+            </div>
+            <div class="today-progress">
+              <span>المقرأ اليوم: <span id="readSoFar">0</span> <span id="unitLabel">صفحة</span></span>
+              <span>المتبقي: <span id="remaining">0</span> <span id="remainingLabel">صفحة</span></span>
+            </div>
+            <div class="flex gap-2" style="margin-top:12px; flex-wrap:wrap;">
+              <button id="markReadBtn" class="btn btn-success"><i class="fas fa-check-circle"></i> أنجزت اليوم</button>
+              <button id="quranAddPageBtn" class="btn btn-secondary"><i class="fas fa-plus"></i> إضافة صفحة</button>
+            </div>
+            <div class="stop-input">
+              <input type="text" id="stopLocation" placeholder="مثال: صفحة 50 / سورة البقرة آية 255">
+              <button id="saveStopBtn" class="btn"><i class="fas fa-bookmark"></i> تسجيل التوقف</button>
+            </div>
+            <div id="currentStopDisplay" class="current-stop"><i class="fas fa-bookmark"></i> لم يتم تسجيل مكان للتوقف بعد</div>
+            <div class="weekly-log">
+              <h4><i class="fas fa-chart-line"></i> السجل الأسبوعي</h4>
+              <div id="weeklyLog" class="weekly-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quran-panel" id="quranBookmarksPanel">
+          <div class="card">
+            <h3><i class="fas fa-bookmark"></i> الآيات المحفوظة</h3>
+            <div id="bookmarksList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <h3><i class="fas fa-info-circle"></i> فضل القراءة والاستماع</h3>
+        <p>قال النبي ﷺ: «اقرؤوا القرآن فإنه يأتي يوم القيامة شافعاً لأصحابه». وقال: «من قرأ حرفاً من كتاب الله فله به حسنة، والحسنة بعشر أمثالها».</p>
+      </div>
+    </section>
+
+    <!-- Hadith -->
+    <section id="hadith" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-quote-right"></i> الأحاديث النبوية</h2>
+        <p class="page-description">أحاديث نبوية شريفة منتقبة من الصحيحين والسنن</p>
+      </div>
+
+      <div class="hadith-box">
+        <div id="hadithText">بسم الله الرحمن الرحيم ...</div>
+        <div class="hadith-source" id="hadithSource">-</div>
+      </div>
+      <div class="hadith-actions">
+        <button class="btn" id="refreshHadithBtn"><i class="fas fa-sync-alt"></i> حديث آخر</button>
+        <button class="btn btn-secondary" id="copyHadithBtn"><i class="fas fa-copy"></i> نسخ</button>
+        <button class="btn btn-secondary" id="shareHadithBtn"><i class="fas fa-share-alt"></i> مشاركة</button>
+        <button class="btn btn-secondary" id="favoriteHadithBtn"><i class="fas fa-heart"></i> حفظ</button>
+        <button class="btn btn-secondary" id="autoHadithBtn"><i class="fas fa-stopwatch"></i> إيقاف التحديث</button>
+      </div>
+
+      <div class="card mt-3">
+        <h3><i class="fas fa-filter"></i> تصفية الأحاديث</h3>
+        <div class="hadith-categories" id="hadithCategories"></div>
+      </div>
+
+      <div class="card mt-3">
+        <h3><i class="fas fa-bookmark"></i> الأحاديث المحفوظة</h3>
+        <div id="hadithBookmarksList"></div>
+      </div>
+    </section>
+
+    <!-- Adhkar -->
+    <section id="adhkar" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-pray"></i> أذكار اليوم</h2>
+        <p class="page-description">أذكار الصباح والمساء والنوم والمسجد والسفر والأحوال المختلفة</p>
+      </div>
+
+      <div class="adhkar-tabs">
+        <button class="tab-btn active" data-adhkar="morning">☀️ الصباح</button>
+        <button class="tab-btn" data-adhkar="evening">🌙 المساء</button>
+        <button class="tab-btn" data-adhkar="sleep">🛌 النوم</button>
+        <button class="tab-btn" data-adhkar="mosque">🕌 المسجد</button>
+        <button class="tab-btn" data-adhkar="travel">🚗 السفر</button>
+        <button class="tab-btn" data-adhkar="afterPrayer">🕌 بعد الصلاة</button>
+        <button class="tab-btn" data-adhkar="food">🍽️ الطعام</button>
+      </div>
+      <div id="adhkarContent" class="card"></div>
+    </section>
+
+    <!-- Duas -->
+    <section id="duas" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-hands-praying"></i> الأدعية المستجابة</h2>
+        <p class="page-description">مجموعة من الأدعية القرآنية والنبوية في مختلف المناسبات</p>
+      </div>
+      <div class="duas-tabs" id="duasTabs"></div>
+      <div id="duasContent" class="card"></div>
+    </section>
+
+    <!-- Asma ul-Husna -->
+    <section id="asma" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-star-and-crescent"></i> أسماء الله الحسنى</h2>
+        <p class="page-description">تعرف على أسماء الله الحسنى ومعانيها</p>
+      </div>
+      <div class="asma-search">
+        <input type="text" id="asmaSearch" placeholder="ابحث باسم الله أو معناه...">
+      </div>
+      <div class="asma-grid" id="asmaGrid"></div>
+      <div class="card mt-3">
+        <h3>فضل حفظ أسماء الله الحسنى</h3>
+        <p>قال النبي ﷺ: «إن لله تسعة وتسعين اسماً مائة إلا واحداً، من أحصاها دخل الجنة».</p>
+      </div>
+    </section>
+
+    <!-- Tasbih -->
+    <section id="tasbih" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-praying-hands"></i> سبحة التسبيح</h2>
+        <p class="page-description">عداد ذكي للأذكار مع عدادات منفصلة وإحصائيات</p>
+      </div>
+
+      <div class="card tasbih-card">
+        <div class="tasbih-label" id="currentDhikrText">سبحان الله</div>
+        <div class="tasbih-counter" id="tasbihCount">0</div>
+        <div class="tasbih-buttons">
+          <button class="tasbih-main-btn" id="tasbihMainBtn">
+            <span>اضغط</span>
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+        <div class="tasbih-buttons" style="margin-top:20px;">
+          <button class="btn btn-secondary btn-sm" id="decrementBtn"><i class="fas fa-minus-circle"></i> نقصان</button>
+          <button class="btn btn-secondary btn-sm" id="add33Btn">➕ 33</button>
+          <button class="btn btn-secondary btn-sm" id="add99Btn">➕ 99</button>
+          <button class="btn btn-danger btn-sm" id="resetTasbihBtn"><i class="fas fa-trash-alt"></i> إعادة</button>
+        </div>
+        <div class="tasbih-target" style="margin-top:16px;">
+          <label>الهدف:</label>
+          <input type="number" id="tasbihTargetInput" value="100" min="1" step="1">
+          <button class="btn btn-sm btn-secondary" id="setTasbihTargetBtn">تعيين</button>
+        </div>
+        <div id="tasbihTargetStatus" style="margin-top:8px; color:var(--text-secondary); font-weight:600;"></div>
+        <div class="dhikr-selector" id="mainDhikrSelector"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="secondary-counters">
+          <h3><i class="fas fa-list-ul"></i> عدادات الأذكار المنفصلة</h3>
+          <div class="counter-grid" id="countersContainer"></div>
+        </div>
+        <div class="tasbih-info">
+          <h3><i class="fas fa-chart-pie"></i> إحصائيات التسبيح</h3>
+          <div id="tasbihStats"></div>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <h3><i class="fas fa-info-circle"></i> فضل التسبيح والأذكار</h3>
+        <ul class="enhanced-list">
+          <li><strong>سبحان الله</strong> — تسبيح الله وتنزيهه عن كل نقص.</li>
+          <li><strong>الحمد لله</strong> — شكر الله على نعمه، وتملأ الميزان.</li>
+          <li><strong>الله أكبر</strong> — تعظيم الله وإجلاله.</li>
+          <li><strong>لا إله إلا الله</strong> — أفضل الذكر، وهي كلمة التوحيد.</li>
+          <li><strong>أستغفر الله</strong> — طلب المغفرة، سبب لدخول الجنة.</li>
+          <li><strong>اللهم صل على محمد</strong> — من صلى عليه مرة صلى الله عليه بها عشراً.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Calendar -->
+    <section id="calendar" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-calendar-alt"></i> التقويم الهجري</h2>
+        <p class="page-description">التاريخ الهجري والمناسبات الإسلامية القادمة</p>
+      </div>
+
+      <div class="calendar-grid">
+        <div class="card calendar-main">
+          <h3 id="calendarMonth">...</h3>
+          <div class="calendar-day" id="calendarDay">...</div>
+          <div class="calendar-hijri" id="calendarFullDate">...</div>
+        </div>
+        <div class="card calendar-events">
+          <h3><i class="fas fa-star"></i> المناسبات القادمة</h3>
+          <div id="upcomingEvents"></div>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <h3><i class="fas fa-exchange-alt"></i> تحويل التاريخ</h3>
+        <div class="date-converter">
+          <div class="converter-input">
+            <label>تاريخ ميلادي</label>
+            <input type="date" id="gregorianInput">
+            <button class="btn" id="convertToHijriBtn">تحويل لهجري</button>
+          </div>
+          <div class="converter-result" id="hijriResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Islamic History -->
+    <section id="history" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-landmark"></i> التاريخ الإسلامي</h2>
+        <p class="page-description">خط زمني للأحداث والغزوات والفتوحات الإسلامية</p>
+      </div>
+      <div class="timeline" id="historyTimeline"></div>
+    </section>
+
+    <!-- Pillars of Islam -->
+    <section id="pillars" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-gopuram"></i> أركان الإسلام والإيمان</h2>
+        <p class="page-description">تعرف على أركان الإسلام الخمسة وأركان الإيمان الستة</p>
+      </div>
+      <div class="pillars-grid" id="pillarsGrid"></div>
+      <div class="card mt-3">
+        <h3>أركان الإيمان الستة</h3>
+        <div class="pillars-grid" id="imanPillarsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Companions -->
+    <section id="companions" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-users"></i> قصص الصحابة</h2>
+        <p class="page-description">سير الصحابة رضوان الله عليهم وعبر من حياتهم</p>
+      </div>
+      <div class="search-box" style="max-width:500px;">
+        <input type="text" id="companionSearch" placeholder="ابحث عن صحابي...">
+        <button id="companionSearchBtn" class="btn"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="companions-list" id="companionsList"></div>
+      <div class="stories-display" id="storiesDisplay"></div>
+    </section>
+
+
+    <!-- Ghazawat -->
+    <section id="ghazawat" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-shield-halved"></i> غزوات الرسول ﷺ</h2>
+        <p class="page-description">دليل مرتب لأشهر غزوات النبي ﷺ: السبب، الأحداث، النتائج، والدروس المستفادة</p>
+      </div>
+      <div class="search-box" style="max-width:560px;">
+        <input type="text" id="ghazwaSearch" placeholder="ابحث باسم الغزوة أو السنة أو الدرس...">
+        <button id="ghazwaSearchBtn" class="btn"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="mini-stats-grid" id="ghazawatStats"></div>
+      <div class="ghazawat-layout">
+        <div class="ghazawat-list" id="ghazawatList"></div>
+        <div class="ghazwa-details" id="ghazwaDetails"></div>
+      </div>
+      <p class="content-note"><i class="fas fa-circle-info"></i> المحتوى مختصر تعليمي، وقد تختلف بعض التواريخ والتفاصيل بين كتب السيرة.</p>
+    </section>
+
+    <!-- Knowledge -->
+    <section id="knowledge" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-book-open"></i> المعلومات الدينية</h2>
+        <p class="page-description">حقائق ومسائل شرعية مفيدة في مختلف المجالات</p>
+      </div>
+
+      <div class="card azhar-card">
+        <h3><i class="fas fa-phone-alt"></i> مشيخة الأزهر الشريف — خدمة الفتوى</h3>
+        <p>للاستفسارات الشرعية، يمكنك التواصل مع الأزهر:</p>
+        <a href="tel:19930" class="contact-number"><i class="fas fa-phone"></i> 19930</a>
+        <a href="tel:19477" class="contact-number"><i class="fas fa-phone"></i> 19477</a>
+        <p style="margin-top:12px;"><i class="fas fa-globe"></i> <a href="https://www.azhar.eg" target="_blank">www.azhar.eg</a></p>
+        <p><i class="fas fa-envelope"></i> <a href="mailto:info@azhar.eg">info@azhar.eg</a></p>
+      </div>
+
+      <div class="knowledge-tabs" id="knowledgeTabs"></div>
+      <div id="knowledgeContent"></div>
+    </section>
+<!-- Ruqyah -->
+    <section id="ruqyah" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-shield-heart"></i> الرقية الشرعية</h2>
+        <p class="page-description">رقية كاملة مكتوبة ومسموعة – حصن المسلم</p>
+      </div>
+      <div class="ruqyah-tabs" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+        <button class="dua-tab active" data-ruqyah="full">الرقية الكاملة</button>
+        <button class="dua-tab" data-ruqyah="sleep">رقية النوم</button>
+        <button class="dua-tab" data-ruqyah="house">تحصين البيت</button>
+        <button class="dua-tab" data-ruqyah="children">للأطفال</button>
+      </div>
+      <div class="card" id="ruqyahContent"></div>
+      <div class="card mt-3">
+        <h3><i class="fas fa-headphones"></i> استماع الرقية</h3>
+        <audio id="ruqyahAudio" controls style="width:100%;margin-top:12px;border-radius:16px;">
+          <source src="https://server8.mp3quran.net/afs/001.mp3" type="audio/mpeg">
+        </audio>
+        <p style="margin-top:10px;color:var(--text-secondary);font-size:.9rem">الفاتحة – البقرة 1-5، 255-257، 284-286 – الإخلاص – الفلق – الناس. كرر يومياً.</p>
+      </div>
+    </section>
+<!-- Seerah -->
+    <section id="seerah" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-kaaba"></i> السيرة النبوية الشريفة</h2>
+        <p class="page-description">مختصر السيرة – أسماء النبي ﷺ – شمائله</p>
+      </div>
+      <div class="card" style="margin-bottom:22px;">
+        <h3>أسماء النبي ﷺ</h3>
+        <div id="prophetNames" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;"></div>
+      </div>
+      <div class="seerah-tabs">
+        <button class="dua-tab active" data-seerah="story">القصة الكاملة المختصرة</button>
+        <button class="dua-tab" data-seerah="timeline">الخط الزمني</button>
+        <button class="dua-tab" data-seerah="shamail">شمائل النبي ﷺ</button>
+        <button class="dua-tab" data-seerah="lessons">دروس وعبر</button>
+      </div>
+      <div class="card" id="seerahContent"></div>
+      <div class="timeline" id="seerahTimeline" style="display:none"></div>
+    </section>
+
+    <!-- Radio -->
+    <section id="radio" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-broadcast-tower"></i> إذاعة القرآن الكريم – مصر</h2>
+        <p class="page-description">بث مباشر – إذاعة القرآن الكريم القاهرة</p>
+      </div>
+      <div class="card" style="max-width:720px;margin:auto;text-align:center;">
+        <h3>إذاعة القرآن الكريم من القاهرة</h3>
+                <audio id="quranRadio" controls preload="none" crossorigin="anonymous" style="width:100%;margin:18px 0;border-radius:16px;">
+          <source src="https://stream.radiojar.com/8s5u5tpdtwzuv" type="audio/mpeg">
+          <source src="https://backup.qurango.net/radio/tarateel" type="audio/mpeg">
+          متصفحك لا يدعم الصوت
+        </audio>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;" id="radioStations"></div>
+        <p style="margin-top:14px;color:var(--text-secondary);font-size:.9rem">إذاعة القرآن الكريم – جمهورية مصر العربية. إن لم يعمل البث، جرّب محطة أخرى من الأزرار بالأسفل.</p>
+      </div>
+    </section>
+<!-- New Muslim -->
+    <section id="newmuslim" class="page">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fas fa-hand-peace"></i> للمسلمين الجدد</h2>
+        <p class="page-description">دليلك الأول لتعلم الإسلام والعبادات الأساسية</p>
+      </div>
+
+      <div class="islam-basics">
+        <h3>🌿 كيف تصبح مسلماً؟</h3>
+        <p class="shahada">أشهد أن لا إله إلا الله وأشهد أن محمداً رسول الله</p>
+        <p>يكفي أن تنطق بالشهادتين وتؤمن بقلبك، وتغتسل فتتجدد. بعدها تبدأ رحلة جميلة مع الصلاة والتعلم.</p>
+        <h3>📘 خطوات للمبتدئين:</h3>
+        <ul class="enhanced-list">
+          <li>تعلم الوضوء والصلاة خطوة بخطوة.</li>
+          <li>اقرأ القرآن مترجمًا لفهم المعاني.</li>
+          <li>تعلم أركان الإسلام والإيمان.</li>
+          <li>التواصل مع مركز إسلامي قريب.</li>
+          <li>الدعاء والثبات على الطاعة.</li>
+        </ul>
+      </div>
+
+      <div class="videos-section">
+        <h3><i class="fas fa-video"></i> مقاطع تعليمية</h3>
+        <div class="videos-grid" id="videosGrid"></div>
+      </div>
+
+      <div class="card mt-3">
+        <h3><i class="fas fa-question-circle"></i> أسئلة شائعة</h3>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-row">
+            <img src="icons/logo-mark.svg" alt="" width="56" height="56" class="footer-logo-mark">
+            <div>
+              <h3 class="footer-brand-title">نور الهدى</h3>
+              <p class="footer-brand-tagline">في نور القرآن حياة</p>
+            </div>
+          </div>
+          <p class="footer-brand-desc">موقع إسلامي شامل يهدف إلى نشر العلم النافع والذكر في حياة المسلمين، يجمع بين أصالة التراث وسهولة التقنية.</p>
+          <div class="footer-brand-motto">
+            <span class="footer-quran-verse">«وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا»</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4><i class="fas fa-book-quran"></i> الأقسام الرئيسية</h4>
+          <a href="#prayer"><i class="fas fa-clock"></i> الصلاة</a>
+          <a href="#quran"><i class="fas fa-quran"></i> المصحف الشريف</a>
+          <a href="#hadith"><i class="fas fa-quote-right"></i> الأحاديث</a>
+          <a href="#adhkar"><i class="fas fa-pray"></i> الأذكار</a>
+          <a href="#asma"><i class="fas fa-star-and-crescent"></i> أسماء الله</a>
+        </div>
+        <div class="footer-links">
+          <h4><i class="fas fa-star"></i> مزيد من الأقسام</h4>
+          <a href="#duas"><i class="fas fa-hands-praying"></i> الأدعية</a>
+          <a href="#calendar"><i class="fas fa-calendar-alt"></i> التقويم الهجري</a>
+          <a href="#history"><i class="fas fa-landmark"></i> التاريخ الإسلامي</a>
+          <a href="#seerah"><i class="fas fa-kaaba"></i> السيرة النبوية</a>
+          <a href="#ghazawat"><i class="fas fa-shield-halved"></i> الغزوات</a>
+          <a href="#knowledge"><i class="fas fa-book-open"></i> المعلومات الدينية</a>
+        </div>
+        <div class="footer-links">
+          <h4><i class="fas fa-gem"></i> أقسام مميزة</h4>
+          <a href="#pillars"><i class="fas fa-gopuram"></i> أركان الإسلام</a>
+          <a href="#companions"><i class="fas fa-users"></i> الصحابة</a>
+          <a href="#ruqyah"><i class="fas fa-shield-heart"></i> الرقية الشرعية</a>
+          <a href="#tasbih"><i class="fas fa-praying-hands"></i> التسبيح</a>
+          <a href="#newmuslim"><i class="fas fa-hand-peace"></i> للمسلمين الجدد</a>
+        </div>
+      </div>
+      <div class="footer-divider">
+        <span class="footer-divider-icon"><i class="fas fa-star-and-crescent"></i></span>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-developer">
+          <i class="fas fa-heart" style="color:#e74c3c"></i>
+          تصميم وتطوير:
+          <strong class="signature-mt">محمد طه</strong>
+          —
+          <span class="footer-dua">نسأل الله أن يجعله في ميزان حسناتنا</span>
+          <i class="fas fa-hands-praying" style="color:#d4af37"></i>
+        </p>
+        <p class="footer-copyright">
+          نور الهدى © <span id="footerYear">2024</span> — كل الحقوق محفوظة
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" title="العودة للأعلى" aria-label="العودة للأعلى">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="quran_extras.js" defer></script>
+  <script src="app.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(registration => console.log('Service Worker registered:', registration.scope))
+        .catch(error => console.log('Service Worker registration failed:', error));
+    }
+  </script>
+</body>
+</html>
